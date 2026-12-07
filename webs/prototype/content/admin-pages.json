@@ -1,0 +1,1376 @@
+[
+  {
+    "id": "characters",
+    "title": "角色管理",
+    "group": "角色运营",
+    "description": "管理角色设定、素材与发布状态，列表展示收藏次数和开聊次数。",
+    "create": "新增角色",
+    "action": "编辑",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "gender",
+        "label": "性别"
+      },
+      {
+        "key": "scope",
+        "label": "归属"
+      },
+      {
+        "key": "countryRegion",
+        "label": "国家／地区"
+      },
+      {
+        "key": "status",
+        "label": "状态",
+        "type": "select",
+        "options": [
+          "草稿",
+          "已上架",
+          "已下架"
+        ],
+        "required": true
+      },
+      {
+        "key": "favorites",
+        "label": "收藏次数"
+      },
+      {
+        "key": "chatStarts",
+        "label": "开聊次数"
+      }
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "gender",
+        "label": "性别",
+        "type": "select",
+        "options": [
+          "女",
+          "男"
+        ],
+        "required": true
+      },
+      {
+        "key": "age",
+        "label": "年龄",
+        "type": "number",
+        "min": 18,
+        "max": 100,
+        "required": true
+      },
+      {
+        "key": "occupation",
+        "label": "职业",
+        "required": true
+      },
+      {
+        "key": "countryRegion",
+        "label": "国家／地区",
+        "type": "select",
+        "optionItems": [
+          {
+            "value": "CN",
+            "label": "中国"
+          },
+          {
+            "value": "JP",
+            "label": "日本"
+          },
+          {
+            "value": "KR",
+            "label": "韩国"
+          },
+          {
+            "value": "southeast_asia",
+            "label": "东南亚"
+          },
+          {
+            "value": "europe",
+            "label": "欧洲"
+          },
+          {
+            "value": "north_america",
+            "label": "北美"
+          },
+          {
+            "value": "other",
+            "label": "其他地区"
+          },
+          {
+            "value": "fictional",
+            "label": "架空背景"
+          }
+        ]
+      },
+      {
+        "key": "description",
+        "label": "角色设定",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "key": "sort",
+        "label": "排序",
+        "type": "number"
+      }
+    ],
+    "rows": [
+      {
+        "id": "lin",
+        "name": "林间",
+        "countryRegion": "CN",
+        "gender": "女",
+        "age": 24,
+        "occupation": "独立书店店主",
+        "description": "喜欢阅读与咖啡，说话自然简洁，善于记住对方的小事，不使用动作描写。",
+        "scope": "公开角色",
+        "status": "已上架",
+        "favorites": 328,
+        "chatStarts": 482,
+        "sort": 1,
+        "cover": "/portraits/lin.png"
+      },
+      {
+        "id": "shen",
+        "name": "沈屿",
+        "countryRegion": "CN",
+        "gender": "男",
+        "age": 27,
+        "occupation": "音乐制作人",
+        "description": "对音乐认真，也愿意耐心听人说话。表达直接但温和。",
+        "scope": "私人伴侣 · 小予",
+        "status": "已上架",
+        "favorites": 216,
+        "chatStarts": 316,
+        "sort": 2,
+        "cover": "/portraits/shen.png"
+      },
+      {
+        "id": "new",
+        "name": "夏芽",
+        "countryRegion": "fictional",
+        "gender": "女",
+        "age": 22,
+        "occupation": "插画师",
+        "description": "有好奇心的插画师，善于从日常小事展开话题。",
+        "scope": "公开角色",
+        "status": "草稿",
+        "favorites": 0,
+        "chatStarts": 0,
+        "sort": 3
+      }
+    ]
+  },
+  {
+    "id": "growth",
+    "title": "好感配置",
+    "group": "角色运营",
+    "description": "阶段功能、聊天成长和礼物上限集中配置，完整攻略后成为私人伴侣。",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "threshold",
+        "label": "好感度门槛（%）"
+      },
+      {
+        "key": "unlocks",
+        "label": "解锁能力"
+      }
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "threshold",
+        "label": "好感度门槛（%）",
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "readonly": true
+      },
+      {
+        "key": "unlocks",
+        "label": "解锁能力",
+        "readonly": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "s0",
+        "name": "初识",
+        "threshold": 0,
+        "unlocks": "日常聊天"
+      },
+      {
+        "id": "s1",
+        "name": "熟悉",
+        "threshold": 10,
+        "unlocks": "赠送礼物"
+      },
+      {
+        "id": "s2",
+        "name": "靠近",
+        "threshold": 30,
+        "unlocks": "拍照、语音消息"
+      },
+      {
+        "id": "s3",
+        "name": "心动",
+        "threshold": 50,
+        "unlocks": "动态视频、语音通话（二期）"
+      },
+      {
+        "id": "s4",
+        "name": "亲密",
+        "threshold": 80,
+        "unlocks": "私密模式"
+      },
+      {
+        "id": "s5",
+        "name": "私人伴侣",
+        "threshold": 100,
+        "unlocks": "更换外观、出售、共享"
+      }
+    ]
+  },
+  {
+    "id": "users",
+    "title": "用户管理",
+    "group": "用户服务",
+    "description": "客户端账号与管理员分开；查看会员、资产及关系摘要，不默认开放聊天正文。",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "email",
+        "label": "邮箱"
+      },
+      {
+        "key": "membership",
+        "label": "会员"
+      },
+      {
+        "key": "status",
+        "label": "状态"
+      }
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "email",
+        "label": "邮箱",
+        "readonly": true
+      },
+      {
+        "key": "gender",
+        "label": "性别",
+        "readonly": true
+      },
+      {
+        "key": "timezone",
+        "label": "时区",
+        "readonly": true
+      },
+      {
+        "key": "membership",
+        "label": "会员",
+        "readonly": true
+      },
+      {
+        "key": "coins",
+        "label": "可用星币",
+        "readonly": true
+      },
+      {
+        "key": "withdrawable",
+        "label": "可提现星币（已包含在可用余额中）",
+        "readonly": true
+      },
+      {
+        "key": "tickets",
+        "label": "心动券",
+        "readonly": true
+      },
+      {
+        "key": "quota",
+        "label": "聊天额度（每日 / 永久）",
+        "readonly": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "u1",
+        "name": "小予",
+        "email": "xiaoyu@example.test",
+        "gender": "女",
+        "timezone": "Asia/Shanghai",
+        "membership": "PLUS ×5",
+        "status": "正常",
+        "coins": 2790,
+        "withdrawable": 360,
+        "tickets": 17,
+        "quota": "250 / 100"
+      },
+      {
+        "id": "u2",
+        "name": "晚风",
+        "email": "wind@example.test",
+        "gender": "男",
+        "timezone": "Asia/Tokyo",
+        "membership": "PLUS",
+        "status": "正常",
+        "coins": 420,
+        "withdrawable": 0,
+        "tickets": 6,
+        "quota": "50 / 20"
+      }
+    ]
+  },
+  {
+    "id": "feedback",
+    "title": "反馈处理",
+    "group": "用户服务",
+    "description": "登记处理进度和回复；聊天正文访问范围仍待确认。",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "user",
+        "label": "用户"
+      },
+      {
+        "key": "status",
+        "label": "状态"
+      }
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "content",
+        "label": "反馈内容",
+        "type": "textarea",
+        "readonly": true
+      },
+      {
+        "key": "reply",
+        "label": "处理回复",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "f1",
+        "name": "图片生成失败",
+        "user": "小予",
+        "status": "待处理",
+        "content": "刚才生成图片失败，想确认心动券是否退回。",
+        "reply": ""
+      },
+      {
+        "id": "f2",
+        "name": "昵称显示建议",
+        "user": "晚风",
+        "status": "处理中",
+        "content": "希望角色能记住我喜欢的称呼。",
+        "reply": ""
+      }
+    ]
+  },
+  {
+    "id": "messages",
+    "title": "消息中心",
+    "group": "用户服务",
+    "description": "覆盖角色归属、购买申请、交易结果和提现进度，站内通知不替代角色聊天。",
+    "create": "新增通知",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "audience",
+        "label": "接收范围"
+      },
+      {
+        "key": "status",
+        "label": "状态",
+        "type": "select",
+        "options": [
+          "草稿",
+          "已上架",
+          "已下架"
+        ],
+        "required": true
+      }
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "audience",
+        "label": "接收范围",
+        "type": "select",
+        "options": [
+          "全部用户",
+          "指定用户"
+        ],
+        "required": true
+      },
+      {
+        "key": "recipient",
+        "label": "指定用户 ID"
+      },
+      {
+        "key": "content",
+        "label": "通知内容",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "n1",
+        "name": "提现审核通过",
+        "audience": "指定用户",
+        "recipient": "u1",
+        "status": "草稿",
+        "content": "你的提现申请已审核通过，请留意处理进度。"
+      },
+      {
+        "id": "n2",
+        "name": "购买申请已送达",
+        "audience": "指定用户",
+        "recipient": "u2",
+        "status": "草稿",
+        "content": "你的购买申请已送达，等待持有人处理。"
+      }
+    ]
+  },
+  {
+    "id": "membership",
+    "title": "会员套餐",
+    "group": "商品权益",
+    "description": "月卡、季卡、年卡独立定价；PLUS ×5 聊天与签到券数量始终为 PLUS 的五倍。",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "price",
+        "label": "售价（元）"
+      },
+      {
+        "key": "quota",
+        "label": "每日聊天（条）"
+      },
+      {
+        "key": "tickets",
+        "label": "每日签到券（张）"
+      },
+      {
+        "key": "status",
+        "label": "状态",
+        "type": "select",
+        "options": [
+          "草稿",
+          "已上架",
+          "已下架"
+        ],
+        "required": true
+      }
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "price",
+        "label": "整期售价（元）",
+        "type": "number",
+        "min": 1,
+        "required": true
+      },
+      {
+        "key": "quota",
+        "label": "PLUS 每日聊天（×5 自动计算）",
+        "type": "number",
+        "required": true
+      },
+      {
+        "key": "tickets",
+        "label": "PLUS 每日签到券（×5 自动计算）",
+        "type": "number",
+        "required": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "plus-0",
+        "name": "PLUS · 月卡",
+        "price": 39,
+        "quota": 50,
+        "tickets": 2,
+        "status": "已上架",
+        "tier": "plus",
+        "period": "月卡"
+      },
+      {
+        "id": "x5-0",
+        "name": "PLUS ×5 · 月卡",
+        "price": 129,
+        "quota": 250,
+        "tickets": 10,
+        "status": "已上架",
+        "tier": "x5",
+        "period": "月卡"
+      },
+      {
+        "id": "plus-1",
+        "name": "PLUS · 季卡",
+        "price": 109,
+        "quota": 50,
+        "tickets": 2,
+        "status": "已上架",
+        "tier": "plus",
+        "period": "季卡"
+      },
+      {
+        "id": "x5-1",
+        "name": "PLUS ×5 · 季卡",
+        "price": 359,
+        "quota": 250,
+        "tickets": 10,
+        "status": "已上架",
+        "tier": "x5",
+        "period": "季卡"
+      },
+      {
+        "id": "plus-2",
+        "name": "PLUS · 年卡",
+        "price": 399,
+        "quota": 50,
+        "tickets": 2,
+        "status": "已上架",
+        "tier": "plus",
+        "period": "年卡"
+      },
+      {
+        "id": "x5-2",
+        "name": "PLUS ×5 · 年卡",
+        "price": 1299,
+        "quota": 250,
+        "tickets": 10,
+        "status": "已上架",
+        "tier": "x5",
+        "period": "年卡"
+      }
+    ]
+  },
+  {
+    "id": "goods",
+    "title": "平台商品",
+    "group": "商品权益",
+    "description": "礼物、永久聊天额度及心动券以星币定价，修改不影响历史订单。",
+    "create": "新增商品",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "kind",
+        "label": "类型"
+      },
+      {
+        "key": "price",
+        "label": "售价（星币）"
+      },
+      {
+        "key": "quantity",
+        "label": "数量 / 好感度"
+      },
+      {
+        "key": "status",
+        "label": "状态",
+        "type": "select",
+        "options": [
+          "草稿",
+          "已上架",
+          "已下架"
+        ],
+        "required": true
+      }
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "kind",
+        "label": "类型",
+        "type": "select",
+        "options": [
+          "礼物",
+          "聊天额度",
+          "心动券"
+        ],
+        "required": true
+      },
+      {
+        "key": "price",
+        "label": "售价（星币）",
+        "type": "number",
+        "min": 1,
+        "required": true
+      },
+      {
+        "key": "quantity",
+        "label": "数量 / 好感度",
+        "type": "number",
+        "min": 1,
+        "required": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "coffee",
+        "name": "暖心咖啡",
+        "kind": "礼物",
+        "price": 20,
+        "quantity": 2,
+        "status": "已上架"
+      },
+      {
+        "id": "chocolate",
+        "name": "心动巧克力",
+        "kind": "礼物",
+        "price": 35,
+        "quantity": 3,
+        "status": "已上架"
+      },
+      {
+        "id": "rose",
+        "name": "心意玫瑰",
+        "kind": "礼物",
+        "price": 60,
+        "quantity": 5,
+        "status": "已上架"
+      },
+      {
+        "id": "bouquet",
+        "name": "星光花束",
+        "kind": "礼物",
+        "price": 100,
+        "quantity": 8,
+        "status": "已上架"
+      },
+      {
+        "id": "music",
+        "name": "时光音乐盒",
+        "kind": "礼物",
+        "price": 150,
+        "quantity": 10,
+        "status": "已上架"
+      },
+      {
+        "id": "necklace",
+        "name": "星愿项链",
+        "kind": "礼物",
+        "price": 240,
+        "quantity": 15,
+        "status": "已上架"
+      },
+      {
+        "id": "quota",
+        "name": "永久聊天额度包",
+        "kind": "聊天额度",
+        "price": 10,
+        "quantity": 20,
+        "status": "已上架"
+      },
+      {
+        "id": "ticket",
+        "name": "心动券",
+        "kind": "心动券",
+        "price": 5,
+        "quantity": 1,
+        "status": "已上架"
+      }
+    ]
+  },
+  {
+    "id": "rewards",
+    "title": "奖励配置",
+    "group": "商品权益",
+    "description": "注册即送新用户礼包；连续签到七天一轮，签到不赠星币。",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "ordinary",
+        "label": "普通用户"
+      },
+      {
+        "key": "plus",
+        "label": "PLUS"
+      },
+      {
+        "key": "x5",
+        "label": "PLUS ×5"
+      }
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "ordinary",
+        "label": "普通用户奖励",
+        "required": true
+      },
+      {
+        "key": "plus",
+        "label": "PLUS 奖励",
+        "required": true
+      },
+      {
+        "key": "x5",
+        "label": "PLUS ×5 奖励",
+        "required": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "signup",
+        "name": "注册礼包",
+        "ordinary": "永久聊天100条、心动券10张、咖啡1杯、3天体验卡",
+        "plus": "注册礼包仅发一次",
+        "x5": "注册礼包仅发一次"
+      },
+      {
+        "id": "daily",
+        "name": "每日签到",
+        "ordinary": "当日聊天6条",
+        "plus": "心动券2张",
+        "x5": "心动券10张"
+      },
+      {
+        "id": "day3",
+        "name": "第3天额外奖励",
+        "ordinary": "当日聊天6条",
+        "plus": "心动券2张",
+        "x5": "心动券10张"
+      },
+      {
+        "id": "day7",
+        "name": "第7天额外奖励",
+        "ordinary": "暖心咖啡",
+        "plus": "心动巧克力",
+        "x5": "时光音乐盒"
+      }
+    ]
+  },
+  {
+    "id": "media",
+    "title": "媒体消耗",
+    "group": "商品权益",
+    "description": "图片、语音、视频与通话分别配置，已提交任务使用原价格。",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "cost",
+        "label": "消耗心动券"
+      },
+      {
+        "key": "unit",
+        "label": "计量单位"
+      }
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "cost",
+        "label": "消耗心动券",
+        "type": "number",
+        "min": 1,
+        "required": true
+      },
+      {
+        "key": "unit",
+        "label": "计量单位",
+        "readonly": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "image",
+        "name": "图片",
+        "cost": 1,
+        "unit": "每张"
+      },
+      {
+        "id": "audio",
+        "name": "语音消息",
+        "cost": 1,
+        "unit": "每条"
+      },
+      {
+        "id": "video",
+        "name": "动态视频",
+        "cost": 30,
+        "unit": "5秒 / 720P"
+      },
+      {
+        "id": "call",
+        "name": "语音通话（二期）",
+        "cost": 18,
+        "unit": "每10分钟，实际时长向上取整"
+      }
+    ]
+  },
+  {
+    "id": "orders",
+    "title": "订单管理",
+    "group": "交易资金",
+    "description": "查看支付与权益发放状态；本轮演示不开放真实充值或退款。",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "user",
+        "label": "用户"
+      },
+      {
+        "key": "amount",
+        "label": "金额 / 消耗"
+      },
+      {
+        "key": "status",
+        "label": "状态"
+      }
+    ],
+    "rows": [
+      {
+        "id": "o1",
+        "name": "PLUS 月卡",
+        "user": "小予",
+        "amount": "¥39",
+        "status": "发放完成"
+      },
+      {
+        "id": "o2",
+        "name": "星币充值",
+        "user": "晚风",
+        "amount": "¥50",
+        "status": "支付成功 · 待发放"
+      },
+      {
+        "id": "o3",
+        "name": "心动券 ×10",
+        "user": "小予",
+        "amount": "50星币",
+        "status": "发放完成"
+      }
+    ]
+  },
+  {
+    "id": "recharge",
+    "title": "充值套餐",
+    "group": "交易资金",
+    "description": "配置人民币充值价格和到账星币，赠送来源单独记录。",
+    "create": "新增套餐",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "price",
+        "label": "售价（元）"
+      },
+      {
+        "key": "coins",
+        "label": "充值星币"
+      },
+      {
+        "key": "status",
+        "label": "状态",
+        "type": "select",
+        "options": [
+          "草稿",
+          "已上架",
+          "已下架"
+        ],
+        "required": true
+      }
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "price",
+        "label": "售价（元）",
+        "type": "number",
+        "min": 1,
+        "required": true
+      },
+      {
+        "key": "coins",
+        "label": "到账星币",
+        "type": "number",
+        "min": 1,
+        "required": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "r1",
+        "name": "轻量补充",
+        "price": 10,
+        "coins": 100,
+        "status": "已上架"
+      },
+      {
+        "id": "r2",
+        "name": "日常陪伴",
+        "price": 50,
+        "coins": 500,
+        "status": "已上架"
+      }
+    ]
+  },
+  {
+    "id": "market",
+    "title": "交易共享",
+    "group": "交易资金",
+    "description": "查看出售、购买申请和共享授权；没有出租入口，不直接转移用户角色。",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "owner",
+        "label": "持有人"
+      },
+      {
+        "key": "kind",
+        "label": "业务类型"
+      },
+      {
+        "key": "price",
+        "label": "星币报价 / 分红"
+      },
+      {
+        "key": "status",
+        "label": "状态"
+      }
+    ],
+    "rows": [
+      {
+        "id": "m1",
+        "name": "沈屿",
+        "owner": "小予",
+        "kind": "出售挂牌",
+        "price": "1200星币",
+        "status": "出售中"
+      },
+      {
+        "id": "m2",
+        "name": "许愿",
+        "owner": "晚风",
+        "kind": "购买申请",
+        "price": "900星币",
+        "status": "待持有人处理"
+      },
+      {
+        "id": "m3",
+        "name": "陆星野",
+        "owner": "示例持有人",
+        "kind": "共享授权",
+        "price": "实际消耗券价值的5%",
+        "status": "共享中"
+      }
+    ]
+  },
+  {
+    "id": "ledger",
+    "title": "资金分红",
+    "group": "交易资金",
+    "description": "星币按来源分账；仅允许的收入进入可提现部分，赠送余额不能直接购买角色。",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "user",
+        "label": "用户"
+      },
+      {
+        "key": "source",
+        "label": "来源"
+      },
+      {
+        "key": "amount",
+        "label": "星币变动"
+      },
+      {
+        "key": "status",
+        "label": "状态"
+      }
+    ],
+    "rows": [
+      {
+        "id": "l1",
+        "name": "角色出售收入",
+        "user": "小予",
+        "source": "出售收入",
+        "amount": "+360",
+        "status": "计入可提现"
+      },
+      {
+        "id": "l2",
+        "name": "新用户奖励",
+        "user": "晚风",
+        "source": "心动券奖励",
+        "amount": "不发星币",
+        "status": "礼包发放"
+      },
+      {
+        "id": "l3",
+        "name": "共享分红",
+        "user": "小予",
+        "source": "消费券价值 ×5%",
+        "amount": "+2.5",
+        "status": "分红舍入规则待定"
+      }
+    ]
+  },
+  {
+    "id": "withdrawals",
+    "title": "提现审核",
+    "group": "交易资金",
+    "description": "申请时锁定资格；人工审核与打款，失败不扣手续费。",
+    "action": "处理申请",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "amount",
+        "label": "申请星币"
+      },
+      {
+        "key": "fee",
+        "label": "手续费（星币）"
+      },
+      {
+        "key": "status",
+        "label": "状态"
+      }
+    ],
+    "rows": [
+      {
+        "id": "w1",
+        "name": "小予",
+        "amount": 200,
+        "fee": 20,
+        "status": "待审核",
+        "qualification": "申请时 PLUS ×5",
+        "account": "示例收款信息（脱敏）",
+        "reference": ""
+      },
+      {
+        "id": "w2",
+        "name": "晚风",
+        "amount": 100,
+        "fee": 10,
+        "status": "处理中",
+        "qualification": "申请时 PLUS ×5",
+        "account": "示例收款信息（脱敏）",
+        "reference": ""
+      }
+    ]
+  },
+  {
+    "id": "models",
+    "title": "模型配置",
+    "group": "模型服务",
+    "description": "视频、图片、对话与声音合成模型的主备通道配置。",
+    "columns": [],
+    "rows": []
+  },
+  {
+    "id": "tasks",
+    "title": "任务队列",
+    "group": "模型服务",
+    "description": "按类型查看AI任务、模型积分、执行耗时和异常。",
+    "columns": [],
+    "rows": []
+  },
+  {
+    "id": "translations",
+    "title": "译文审核",
+    "group": "模型服务",
+    "description": "简体中文原稿、繁体中文、英文、日文及韩文的编辑与发布审核。",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "language",
+        "label": "语言"
+      },
+      {
+        "key": "status",
+        "label": "状态"
+      }
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "language",
+        "label": "语言",
+        "type": "select",
+        "options": [
+          "简体中文",
+          "繁体中文",
+          "English",
+          "日本語",
+          "한국어"
+        ],
+        "required": true
+      },
+      {
+        "key": "original",
+        "label": "中文原稿",
+        "type": "textarea",
+        "readonly": true
+      },
+      {
+        "key": "translation",
+        "label": "译文",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "tr1",
+        "name": "林间 · 角色介绍",
+        "language": "English",
+        "status": "待审核",
+        "original": "喜欢阅读与咖啡的独立书店店主。",
+        "translation": "An independent bookshop owner who loves reading and coffee."
+      },
+      {
+        "id": "tr2",
+        "name": "林间 · 角色介绍",
+        "language": "日本語",
+        "status": "待审核",
+        "original": "喜欢阅读与咖啡的独立书店店主。",
+        "translation": "読書とコーヒーが好きな小さな書店の店主。"
+      },
+      {
+        "id": "tr3",
+        "name": "林间 · 角色介绍",
+        "language": "繁体中文",
+        "status": "待审核",
+        "original": "喜欢阅读与咖啡的独立书店店主。",
+        "translation": "喜歡閱讀與咖啡的獨立書店店主。"
+      },
+      {
+        "id": "tr4",
+        "name": "林间 · 角色介绍",
+        "language": "한국어",
+        "status": "待审核",
+        "original": "喜欢阅读与咖啡的独立书店店主。",
+        "translation": "독서와 커피를 좋아하는 독립 서점 주인."
+      }
+    ]
+  },
+  {
+    "id": "ranking",
+    "title": "榜单运营",
+    "group": "模型服务",
+    "description": "角色人气榜、用户攻略榜及日周月总榜；不提供人工改分。",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "period",
+        "label": "周期"
+      },
+      {
+        "key": "rule",
+        "label": "口径"
+      }
+    ],
+    "rows": [
+      {
+        "id": "rk1",
+        "name": "角色人气榜",
+        "period": "日 / 周 / 月 / 总榜",
+        "rule": "周期内去重互动人数；私人角色不出现在公开榜单"
+      },
+      {
+        "id": "rk2",
+        "name": "用户攻略榜",
+        "period": "日 / 周 / 月 / 总榜",
+        "rule": "周期内新完全攻略角色数；购买和共享不增加成绩"
+      }
+    ]
+  },
+  {
+    "id": "permissions",
+    "title": "权限管理",
+    "group": "系统管理",
+    "description": "超级管理员、运营和客服为初始模板；正式后台仍独立鉴权。",
+    "columns": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "permissions",
+        "label": "权限范围"
+      },
+      {
+        "key": "status",
+        "label": "状态"
+      }
+    ],
+    "fields": [
+      {
+        "key": "name",
+        "label": "名称",
+        "required": true
+      },
+      {
+        "key": "permissions",
+        "label": "权限范围",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "a1",
+        "name": "超级管理员",
+        "permissions": "全部权限（固定）",
+        "status": "启用"
+      },
+      {
+        "id": "a2",
+        "name": "运营",
+        "permissions": "角色、商品、奖励、多语言内容",
+        "status": "启用"
+      },
+      {
+        "id": "a3",
+        "name": "客服",
+        "permissions": "用户查询、反馈处理",
+        "status": "启用"
+      }
+    ]
+  },
+  {
+    "id": "audit",
+    "title": "操作审计",
+    "group": "系统管理",
+    "description": "本页记录本次原型中执行的操作，不记录聊天正文或密码。",
+    "columns": [
+      {
+        "key": "time",
+        "label": "时间"
+      },
+      {
+        "key": "name",
+        "label": "操作"
+      },
+      {
+        "key": "target",
+        "label": "目标"
+      }
+    ],
+    "rows": []
+  }
+]

@@ -1,0 +1,25 @@
+# 管理后台独立站点的部署示例，按实际静态目录、域名和 API 上游调整后启用。
+server {
+  listen 80;
+  server_name admin.example.com;
+  root /srv/aip/admin;
+  index index.html;
+
+  location /api/ {
+    proxy_pass http://127.0.0.1:3000;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_buffering off;
+    proxy_read_timeout 910s;
+  }
+
+  location /assets/ {
+    try_files $uri =404;
+  }
+
+  # 刷新 /models、/tasks 等业务路径时交回 Vue Router。
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}

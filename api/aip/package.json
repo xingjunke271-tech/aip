@@ -1,0 +1,60 @@
+{
+  "name": "@aip/backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:ai-worker": "node --use-env-proxy --watch --import tsx src/entrypoints/ai-worker.ts",
+    "start:ai-worker": "node --use-env-proxy dist/entrypoints/ai-worker.js",
+    "admin:bootstrap": "tsx src/entrypoints/admin-bootstrap.ts",
+    "dev": "tsx watch src/entrypoints/api.ts",
+    "dev:worker": "tsx watch src/entrypoints/worker.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/entrypoints/api.js",
+    "start:worker": "node dist/entrypoints/worker.js",
+    "probe": "tsx src/entrypoints/probe.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm test:api && pnpm test:timing",
+    "test:api": "tsx --test test/app.test.ts",
+    "test:timing": "tsx --test --test-concurrency=1 test/api-timing.test.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@aip/contracts": "link:../../packages/contracts",
+    "@aws-sdk/client-s3": "^3.1165.0",
+    "@aws-sdk/s3-request-presigner": "^3.1165.0",
+    "@fastify/cors": "^11.0.0",
+    "@fastify/multipart": "^10.1.8",
+    "@fastify/websocket": "^11.3.7",
+    "ali-oss": "^6.23.0",
+    "bullmq": "^5.81.5",
+    "dotenv": "^17.0.0",
+    "drizzle-orm": "^0.44.0",
+    "fastify": "^5.0.0",
+    "file-type": "^22.3.0",
+    "image-size": "^2.1.0",
+    "ioredis": "^5.11.1",
+    "jose": "^6.2.18",
+    "mp4box": "^2.5.0",
+    "music-metadata": "^12.7.0",
+    "pg": "^8.0.0",
+    "pngjs": "7.0.0",
+    "redis": "^5.0.0",
+    "saxes": "^6.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/ali-oss": "^6.23.4",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.0.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/ws": "^8.18.2",
+    "drizzle-kit": "^0.31.0",
+    "tsx": "^4.0.0",
+    "typescript": "~5.9.3"
+  },
+  "packageManager": "pnpm@12.5.1",
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

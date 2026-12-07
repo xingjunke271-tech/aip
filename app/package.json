@@ -1,0 +1,20 @@
+{
+  "name": "@aip/app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "cap sync",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "typescript": "~5.9.3"
+  },
+  "packageManager": "pnpm@12.5.1",
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

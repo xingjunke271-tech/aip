@@ -1,0 +1,30 @@
+{
+  "name": "aip",
+  "private": true,
+  "packageManager": "pnpm@12.5.1",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev:admin": "pnpm --dir webs/admin dev",
+    "build:admin": "pnpm --dir webs/admin build",
+    "dev": "node tools/dev.mjs",
+    "build": "pnpm --dir api/aip build && pnpm --dir webs/client build && pnpm --dir webs/admin build && pnpm --dir webs/prototype build && pnpm --dir webs/prototype/client build",
+    "typecheck": "pnpm --dir api/aip typecheck && pnpm --dir webs/admin typecheck && pnpm --dir webs/client typecheck && pnpm --dir webs/prototype/client typecheck && pnpm --dir app typecheck && pnpm --dir packages/contracts typecheck",
+    "test": "pnpm test:api && pnpm test:timing",
+    "test:api": "pnpm --dir api/aip test:api",
+    "test:timing": "pnpm --dir api/aip test:timing",
+    "check": "pnpm typecheck && pnpm test && pnpm build",
+    "infra:up": "docker compose up -d --wait postgres redis queue-redis",
+    "containers:up": "docker compose --profile backend up -d --build --wait --scale api=2 --scale worker=2",
+    "infra:down": "docker compose down",
+    "db:generate": "pnpm --dir api/aip db:generate",
+    "db:migrate": "pnpm --dir api/aip db:migrate",
+    "app:sync": "pnpm --dir webs/client build && pnpm --dir app sync",
+    "dev:client": "pnpm --dir webs/client dev",
+    "dev:client-preview": "pnpm --dir webs/prototype/client dev",
+    "install:all": "pnpm --dir api/aip install --frozen-lockfile && pnpm --dir webs/admin install --frozen-lockfile && pnpm --dir webs/client install --frozen-lockfile && pnpm --dir webs/prototype/client install --frozen-lockfile && pnpm --dir app install --frozen-lockfile && pnpm --dir packages/contracts install --frozen-lockfile",
+    "dev:prototype": "pnpm --dir webs/prototype dev",
+    "build:prototype": "pnpm --dir webs/prototype build"
+  }
+}

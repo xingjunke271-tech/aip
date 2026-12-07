@@ -1,0 +1,10 @@
+{
+  "name": "@aip/prototype",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "build": "node tools/build.mjs"
+  }
+}

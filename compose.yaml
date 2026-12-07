@@ -1,0 +1,117 @@
+x-backend: &backend
+  image: aip-backend:local
+  build:
+    context: .
+    dockerfile: api/aip/Dockerfile
+  profiles: [backend]
+  init: true
+  stop_grace_period: 20s
+  environment: &backend-env
+    HOST: 0.0.0.0
+    TRUSTED_PROXY_CIDRS: "${TRUSTED_PROXY_CIDRS:-}"
+    PORT: 3000
+    DATABASE_URL: postgresql://aip:aip_local_only@postgres:5432/aip
+    REDIS_URL: redis://:aip_local_only@redis:6379
+    QUEUE_REDIS_URL: redis://:aip_local_only@queue-redis:6379
+    PG_POOL_MAX: 5
+    WORKER_CONCURRENCY: 2
+    SHUTDOWN_TIMEOUT_MS: 15000
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: aip
+      POSTGRES_USER: aip
+      POSTGRES_PASSWORD: aip_local_only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aip -d aip"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "aip_local_only"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "aip_local_only", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  queue-redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --appendonly, "yes", --maxmemory-policy, noeviction, --requirepass, aip_local_only]
+    ports:
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - queue_data:/data
+    healthcheck:
+      test: [CMD, redis-cli, -a, aip_local_only, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  migrate:
+    <<: *backend
+    command: [node, dist/entrypoints/migrate.js]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  api:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      CLIENT_JWT_SECRET: "${CLIENT_JWT_SECRET:-}"
+    command: [node, dist/entrypoints/api.js]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      queue-redis:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/ready',{signal:AbortSignal.timeout(5000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 6s
+      retries: 10
+  worker:
+    <<: *backend
+    command: [node, dist/entrypoints/worker.js]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      queue-redis:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3001/health',{signal:AbortSignal.timeout(5000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 6s
+      retries: 10
+  gateway:
+    image: nginx:1.27-alpine
+    profiles: [backend]
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/api/ready]
+      interval: 5s
+      timeout: 6s
+      retries: 10
+volumes:
+  pg_data:
+  redis_data:
+  queue_data:

@@ -1,0 +1,157 @@
+:root {
+  --ui-panel-raised: #24202c;
+  --ui-control-bg: #19141f;
+  --ui-control-border: #56456066;
+  --ui-input-focus: #b8a0ee73;
+  --ui-accent-ink: #20152e;
+  --ui-success: #9cd1ac;
+  --ui-danger: #ffb0ba;
+  --ui-scrollbar-thumb: #675573;
+  --ui-scrollbar-thumb-hover: #8a7499;
+  --ui-radius: 12px;
+}
+.ui-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ui-stack { display: grid; gap: 12px; }
+.ui-field { display: grid; gap: 6px; min-width: 0; }
+.ui-field select, .ui-field input:not([type=radio]):not([type=checkbox]):not([type=file]), .ui-field textarea {
+  width: 100%; min-width: 0; min-height: 44px; padding: 9px 12px; padding-inline-start: var(--ui-input-start, 12px); border: 1px solid var(--ui-control-border); border-radius: 9px; background: var(--ui-control-bg); color: var(--text);
+}
+.ui-field select { padding-right: 36px; }
+.ui-field textarea { resize: vertical; }
+.ui-button, .client-shell .ui-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--ui-control-border); border-radius: 9px; background: var(--ui-panel-raised); color: var(--text); font: inherit; text-align: center;
+}
+.ui-button:hover:not(:disabled) { border-color: var(--purple); }
+.ui-button:not(.ui-button-primary):not(.ui-button-gold):not(.ui-button-text):hover:not(:disabled) { border-color: color-mix(in srgb, var(--purple) 30.2%, transparent); }
+.ui-button.ui-button-primary { background: var(--purple); border-color: var(--purple); color: var(--ui-accent-ink); font-weight: 650; }
+.ui-button.ui-button-gold { background: var(--gold); border-color: var(--gold); color: #302014; }
+.ui-button.ui-button-danger { color: var(--ui-danger); }
+.ui-button.ui-button-text { color: var(--purple); padding-inline: 2px; border-color: transparent; background: transparent; }
+.ui-button.ui-button-text:hover:not(:disabled) { border-color: transparent; }
+a.ui-button-text:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ui-button.ui-button-block { width: 100%; }
+.ui-button.ui-button-icon { width: 44px; padding: 0; }
+.ui-button.ui-button-icon:not(.ui-button-primary):not(.ui-button-gold) {
+  border: 0; background: transparent; color: var(--muted);
+}
+@media (hover: hover) {
+  .ui-button.ui-button-icon:not(.ui-button-primary):not(.ui-button-gold):hover:not(:disabled) {
+    background: #3a3146; color: var(--text);
+  }
+}
+.ui-button:disabled, .client-shell .ui-button:disabled { opacity: .56; cursor: not-allowed; }
+.ui-button:focus, .ui-field :focus { outline: 1px solid var(--purple); outline-offset: 1px; }
+.ui-field :is(input, select, textarea):focus { outline-color: var(--ui-input-focus); outline-offset: 0; }
+.ui-button:focus:not(:focus-visible), .ui-field :focus:not(:focus-visible) { outline: none; }
+.ui-button:not(.ui-button-primary):not(.ui-button-gold):not(.ui-button-text):not(.ui-button-icon):focus-visible {
+  border-color: color-mix(in srgb, var(--purple) 50.2%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--purple) 40%, transparent);
+  outline-offset: 1px;
+}
+.ui-panel { min-width: 0; padding: 18px; border: 1px solid var(--border); border-radius: var(--ui-radius); background: var(--surface); }
+.ui-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; background: var(--ui-panel-raised); color: var(--tag-color, var(--text)); font-size: 13px; }
+.ui-tone-accent { --tag-color: var(--purple); }
+.ui-tone-gold { --tag-color: var(--gold); }
+.ui-tone-success { --tag-color: var(--ui-success); }
+.ui-tone-danger { --tag-color: var(--ui-danger); }
+.ui-tone-muted { --tag-color: var(--muted); }
+.ui-notice { padding: 12px 14px; margin: 0; border-radius: 9px; background: var(--ui-panel-raised); color: var(--tag-color, var(--text)); }
+.ui-empty { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 142px; text-align: center; color: var(--muted); }
+.ui-empty strong { color: var(--text); }
+.ui-empty p { margin: 0; }
+.ui-avatar { display: inline-grid; width: 44px; height: 44px; place-items: center; flex: none; overflow: hidden; border-radius: 50%; background: #4c3b62; }
+.ui-avatar img, .ui-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ui-media { width: min(100%, 148px); aspect-ratio: 3 / 4; overflow: hidden; border-radius: 9px; background: var(--ui-control-bg); }
+.ui-button.ui-button-small { min-height: 34px; padding: 4px 10px; font-size: 13px; }
+.ui-button.ui-button-large { min-height: 50px; padding: 10px 20px; font-size: 16px; }
+
+
+/* 公共滚动区保留可拖动的滑块，去除轨道底色和两端按钮。 */
+:is(html, .ui-scrollbar) { scrollbar-width: thin; scrollbar-color: var(--ui-scrollbar-thumb) transparent; }
+
+@supports selector(::-webkit-scrollbar) {
+  /* Chromium 同时支持两套写法时，恢复标准属性默认值以应用下方样式。 */
+  :is(html, .ui-scrollbar) { scrollbar-width: auto; scrollbar-color: auto; }
+  :is(html, .ui-scrollbar)::-webkit-scrollbar { width: 8px; height: 8px; }
+  :is(html, .scroll-demo.ui-scrollbar)::-webkit-scrollbar { width: 12px; height: 12px; }
+  :is(html, .ui-scrollbar)::-webkit-scrollbar-track,
+  :is(html, .ui-scrollbar)::-webkit-scrollbar-corner { background: transparent; }
+  :is(html, .ui-scrollbar)::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: var(--ui-scrollbar-thumb);
+    background-clip: padding-box;
+  }
+  :is(html, .ui-scrollbar)::-webkit-scrollbar-thumb:hover { background-color: var(--ui-scrollbar-thumb-hover); }
+  :is(html, .ui-scrollbar)::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+}
+
+.ui-choice-group { margin: 0; padding: 0; border: 0; }
+.ui-choice-group legend { padding: 0; margin-bottom: 4px; }
+.ui-choice-options { gap: 6px 10px; }
+.ui-choice {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  padding: 6px 12px; border: 1px solid var(--ui-control-border);
+  border-radius: 9px; background: var(--ui-control-bg); cursor: pointer;
+}
+.ui-choice input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit;
+}
+.ui-choice-mark {
+  display: grid; flex: none; place-items: center; width: 16px; height: 16px;
+  border: 1px solid #8d7c9d; border-radius: 4px; color: var(--ui-accent-ink);
+}
+.ui-choice input[type=radio] + .ui-choice-mark { border-radius: 50%; }
+.ui-choice input:checked + .ui-choice-mark { border-color: var(--purple); }
+.ui-choice input[type=radio]:checked + .ui-choice-mark::after {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--purple);
+}
+.ui-choice input[type=checkbox]:checked + .ui-choice-mark { background: var(--purple); }
+.ui-choice input[type=checkbox]:checked + .ui-choice-mark::after {
+  content: ''; width: 4px; height: 7px; border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0; transform: translateY(-1px) rotate(45deg);
+}
+.ui-choice input:checked ~ .ui-choice-label { color: var(--purple); }
+.ui-choice input:focus + .ui-choice-mark { outline: 1px solid var(--ui-input-focus); outline-offset: 2px; }
+.ui-choice input:focus:not(:focus-visible) + .ui-choice-mark { outline: none; }
+@media (max-width: 767px) {
+  .ui-choice-mark { width: 14px; height: 14px; }
+}
+@media (forced-colors: active) {
+  .ui-choice-mark { border-color: ButtonText; }
+  .ui-choice input:checked + .ui-choice-mark { forced-color-adjust: none; border-color: Highlight; }
+  .ui-choice input[type=radio]:checked + .ui-choice-mark::after { background: Highlight; }
+  .ui-choice input[type=checkbox]:checked + .ui-choice-mark { background: Highlight; color: HighlightText; }
+}
+.ui-choice-disabled { opacity: .55; cursor: not-allowed; }
+.ui-required, .ui-field-error { color: var(--ui-danger); }
+.ui-field-error, .ui-field-hint { margin: 0; font-size: 13px; }
+.ui-field-hint { color: var(--muted); }
+.ui-field input[aria-invalid=true]:not([type=radio]):not([type=checkbox]),
+.ui-field button[aria-invalid=true], .ui-field select[aria-invalid=true] { border-color: var(--ui-danger); }
+
+.ui-input-frame { position: relative; min-width: 0; }
+.ui-input-prefix {
+  position: absolute; z-index: 1; inset-inline-start: 12px; top: 50%;
+  display: inline-flex; align-items: center; color: var(--muted);
+  pointer-events: none; transform: translateY(-50%);
+}
+.ui-input-frame .ui-input-control {
+  width: 100%; min-width: 0; min-height: 44px; padding: 9px 12px; padding-inline-start: var(--ui-input-start, 12px);
+  border: 1px solid var(--ui-control-border); border-radius: 9px;
+  color: var(--text); background: var(--ui-control-bg);
+}
+.ui-input-frame.ui-input-with-icon { --ui-input-start: 38px; }
+.ui-input-control:focus-visible { outline: 1px solid var(--ui-input-focus); outline-offset: 0; }
+input[type=number] { appearance: textfield; }
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* iOS 会放大小字号的输入控件，移动端统一使用 16px。 */
+@media (max-width: 767px), (pointer: coarse) {
+  html.ui-mobile-shell { touch-action: pan-x pan-y; }
+  html.ui-mobile-shell input:not([type=radio]):not([type=checkbox]):not([type=file]),
+  html.ui-mobile-shell textarea,
+  html.ui-mobile-shell select,
+  html.ui-mobile-shell [contenteditable="true"] { font-size: 16px; }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@aip/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts"
+    },
+    "./character-options.json": "./character-options.json",
+    "./affinity-stages.json": "./affinity-stages.json",
+    "./chat-limits.json": "./chat-limits.json",
+    "./media-task-timeouts.json": "./media-task-timeouts.json",
+    "./image-progress": "./src/image-progress.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  },
+  "packageManager": "pnpm@12.5.1",
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

@@ -1,0 +1,5 @@
+import type { ModelKind } from './model-kinds';
+export type { ModelKind } from './model-kinds';
+export const modelAdapters=[{id:'frwi',name:'FRWI',defaultEndpoint:'https://p0-api.inaiai.com',kinds:['image','image-edit','video','speech'] as ModelKind[],models:{'image-edit':['qwen-image21-edit'],video:['ltx2.3-i2v'],image:['ponyxlv2'],chat:[],speech:['voxcpm','qwen3-tts']} as Record<ModelKind,string[]>},{id:'openai',name:'OpenAI',defaultEndpoint:'https://api.openai.com/v1',kinds:['chat'] as ModelKind[],models:{'image-edit':[],video:[],image:[],chat:['gpt-4.1-mini','gpt-4.1','gpt-5-mini','gpt-5'],speech:[]} as Record<ModelKind,string[]>},{id:'deepseek',name:'DeepSeek',defaultEndpoint:'https://api.deepseek.com',kinds:['chat'] as ModelKind[],models:{'image-edit':[],video:[],image:[],chat:['deepseek-flash','deepseek-v4-pro'],speech:[]} as Record<ModelKind,string[]>}];
+// 校验模型和类型属于已完成代码适配的供应商，密钥按模型通道独立保存。
+export function isModelConfigured(provider:string,model:string,_credential:string,kind:ModelKind){const adapter=modelAdapters.find(a=>a.id===provider);return !!adapter?.models[kind].includes(model);}

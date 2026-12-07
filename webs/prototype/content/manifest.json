@@ -1,0 +1,820 @@
+[
+  {
+    "file": "client-discover.html",
+    "title": "发现",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-discover-men.html",
+    "title": "发现 · 男生",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-discover-women.html",
+    "title": "发现 · 女生",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-favorites.html",
+    "title": "我的收藏",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-chat.html",
+    "title": "日常聊天",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-chat-offline.html",
+    "title": "角色离线",
+    "group": "客户端状态"
+  },
+  {
+    "file": "client-chat-typing.html",
+    "title": "正在输入",
+    "group": "客户端状态"
+  },
+  {
+    "file": "client-chat-photo-pending.html",
+    "title": "照片生成中",
+    "group": "客户端状态"
+  },
+  {
+    "file": "client-chat-recording.html",
+    "title": "语音输入",
+    "group": "客户端状态"
+  },
+  {
+    "file": "client-chat-transcript.html",
+    "title": "语音转文字",
+    "group": "客户端状态"
+  },
+  {
+    "file": "client-chat-call.html",
+    "title": "通话记录",
+    "group": "客户端状态"
+  },
+  {
+    "file": "client-chat-private.html",
+    "title": "他人的私人伴侣",
+    "group": "客户端状态"
+  },
+  {
+    "file": "client-chat-feedback.html",
+    "title": "聊天反馈原型",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-send.html",
+    "title": "发送未获确认",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-quota.html",
+    "title": "聊天额度不足",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-list.html",
+    "title": "对话列表加载失败",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-detail.html",
+    "title": "聊天记录加载失败",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-unavailable.html",
+    "title": "角色暂时不可聊天",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-offline.html",
+    "title": "角色离线",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-waiting-below-limit.html",
+    "title": "3 条待回复",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-waiting.html",
+    "title": "4 条待回复",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-gift-load.html",
+    "title": "礼物列表加载失败",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-gift-limit.html",
+    "title": "送礼次数已达上限",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-gift-balance.html",
+    "title": "购买礼物时星币不足",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-memory-load.html",
+    "title": "共同记忆加载失败",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-memory-delete.html",
+    "title": "共同记忆删除失败",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-chat-feedback-ready.html",
+    "title": "恢复后的对话",
+    "group": "聊天反馈原型"
+  },
+  {
+    "file": "client-market.html",
+    "title": "角色市场",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-market-shared.html",
+    "title": "共享角色",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-market-locked.html",
+    "title": "市场会员权限",
+    "group": "客户端状态"
+  },
+  {
+    "file": "client-rankings.html",
+    "title": "心动排行榜",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-rankings-week.html",
+    "title": "周榜",
+    "group": "客户端状态"
+  },
+  {
+    "file": "client-rankings-month.html",
+    "title": "月榜",
+    "group": "客户端状态"
+  },
+  {
+    "file": "client-rankings-all.html",
+    "title": "总榜",
+    "group": "客户端状态"
+  },
+  {
+    "file": "client-rankings-users.html",
+    "title": "用户好感榜",
+    "group": "客户端状态"
+  },
+  {
+    "file": "client-account.html",
+    "title": "个人中心 · 我的背包",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-characters.html",
+    "title": "我的角色",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-album.html",
+    "title": "心动相册",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-orders.html",
+    "title": "订单记录",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-preferences.html",
+    "title": "偏好与反馈",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-feedback.html",
+    "title": "问题反馈",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-profile.html",
+    "title": "编辑个人资料",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-profile-crop.html",
+    "title": "裁剪头像",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-check-in.html",
+    "title": "每日签到",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-login.html",
+    "title": "欢迎回来",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-register.html",
+    "title": "遇见，从这里开始",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-forgot.html",
+    "title": "找回密码",
+    "group": "客户端页面"
+  },
+  {
+    "file": "client-dialog-detail.html",
+    "title": "认识林间",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-chat-settings.html",
+    "title": "聊天设置",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-chat-more.html",
+    "title": "与林间的点滴",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-progress.html",
+    "title": "好感度",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-gift.html",
+    "title": "把心意送给林间",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-buy-gift.html",
+    "title": "购买并送出",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-buy-messages.html",
+    "title": "再聊一会",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-buy-tickets.html",
+    "title": "购买心动券",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-unlock-voice.html",
+    "title": "解锁语音",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-unlock-image.html",
+    "title": "解锁图片",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-insufficient.html",
+    "title": "心动券不足",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-image.html",
+    "title": "想留住这一刻",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-photo.html",
+    "title": "心动瞬间",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-video.html",
+    "title": "让这一刻动起来",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-call.html",
+    "title": "语音通话",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-call-active.html",
+    "title": "正在通话",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-call-low.html",
+    "title": "正在通话",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-replay.html",
+    "title": "那次与你的通话",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-memory.html",
+    "title": "被认真记住的小事",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-memory-delete.html",
+    "title": "删除这条记忆？",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-trade.html",
+    "title": "与沈屿的下一段故事",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-trade-confirm.html",
+    "title": "确认购买角色",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-purchase-request.html",
+    "title": "申请购买私人角色",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-requests.html",
+    "title": "角色购买申请",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-request-result.html",
+    "title": "报价已接受",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-list.html",
+    "title": "出售私人伴侣",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-share.html",
+    "title": "共享设置",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-cover.html",
+    "title": "更换人物外观",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-withdraw.html",
+    "title": "提现",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-withdraw-detail.html",
+    "title": "提现进度",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-membership.html",
+    "title": "让每一次回应，更贴近你",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-membership-order.html",
+    "title": "开通 PLUS",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-recharge.html",
+    "title": "补充一点星光",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-wallet-rules.html",
+    "title": "资产说明",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-language.html",
+    "title": "语言",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-feedback.html",
+    "title": "想听听你的建议",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-password.html",
+    "title": "修改密码",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-logout.html",
+    "title": "要暂时离开吗？",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-welcome.html",
+    "title": "欢迎来到你的小宇宙",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "client-dialog-order.html",
+    "title": "订单详情",
+    "group": "客户端弹窗"
+  },
+  {
+    "file": "admin-overview.html",
+    "title": "管理工作台",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-characters.html",
+    "title": "角色管理",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-edit-characters.html",
+    "title": "编辑角色管理",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-growth.html",
+    "title": "好感配置",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-edit-growth.html",
+    "title": "编辑好感配置",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-users.html",
+    "title": "用户管理",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-edit-users.html",
+    "title": "编辑用户管理",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-feedback.html",
+    "title": "反馈处理",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-edit-feedback.html",
+    "title": "编辑反馈处理",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-messages.html",
+    "title": "消息中心",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-edit-messages.html",
+    "title": "编辑消息中心",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-membership.html",
+    "title": "会员套餐",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-edit-membership.html",
+    "title": "编辑会员套餐",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-goods.html",
+    "title": "平台商品",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-edit-goods.html",
+    "title": "编辑平台商品",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-rewards.html",
+    "title": "奖励配置",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-edit-rewards.html",
+    "title": "编辑奖励配置",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-media.html",
+    "title": "媒体消耗",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-edit-media.html",
+    "title": "编辑媒体消耗",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-orders.html",
+    "title": "订单管理",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-detail-orders.html",
+    "title": "订单管理详情",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-recharge.html",
+    "title": "充值套餐",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-edit-recharge.html",
+    "title": "编辑充值套餐",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-market.html",
+    "title": "交易共享",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-detail-market.html",
+    "title": "交易共享详情",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-ledger.html",
+    "title": "资金分红",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-detail-ledger.html",
+    "title": "资金分红详情",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-withdrawals.html",
+    "title": "提现审核",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-detail-withdrawals.html",
+    "title": "提现审核详情",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-models.html",
+    "title": "模型配置",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-tasks.html",
+    "title": "任务队列",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-translations.html",
+    "title": "译文审核",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-edit-translations.html",
+    "title": "编辑译文审核",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-ranking.html",
+    "title": "榜单运营",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-detail-ranking.html",
+    "title": "榜单运营详情",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-permissions.html",
+    "title": "权限管理",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-edit-permissions.html",
+    "title": "编辑权限管理",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-audit.html",
+    "title": "操作审计",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-detail-audit.html",
+    "title": "操作审计详情",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-models-image.html",
+    "title": "图片模型",
+    "group": "后台分类状态"
+  },
+  {
+    "file": "admin-tasks-image.html",
+    "title": "图片任务",
+    "group": "后台分类状态"
+  },
+  {
+    "file": "admin-models-image-edit.html",
+    "group": "后台分类状态"
+  },
+  {
+    "file": "admin-tasks-image-edit.html",
+    "group": "后台分类状态"
+  },
+  {
+    "file": "admin-models-video.html",
+    "title": "视频模型",
+    "group": "后台分类状态"
+  },
+  {
+    "file": "admin-tasks-video.html",
+    "title": "视频任务",
+    "group": "后台分类状态"
+  },
+  {
+    "file": "admin-models-voice.html",
+    "title": "声音合成模型",
+    "group": "后台分类状态"
+  },
+  {
+    "file": "admin-tasks-voice.html",
+    "title": "声音合成任务",
+    "group": "后台分类状态"
+  },
+  {
+    "file": "admin-tasks-chat.html",
+    "title": "对话任务",
+    "group": "后台分类状态"
+  },
+  {
+    "file": "admin-menu.html",
+    "title": "移动端全屏菜单",
+    "group": "后台状态"
+  },
+  {
+    "file": "admin-administrators.html",
+    "title": "管理账号",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-login.html",
+    "title": "登录管理后台",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-bootstrap.html",
+    "title": "创建管理员",
+    "group": "后台页面"
+  },
+  {
+    "file": "admin-dialog-model-edit.html",
+    "title": "编辑模型",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-deepseek-edit.html",
+    "title": "DeepSeek 模型",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-model-test.html",
+    "title": "模型测试",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-setting-generate.html",
+    "title": "AI 生成角色设定",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-media-generate.html",
+    "title": "AI 生成素材",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-video-generate.html",
+    "title": "AI 生成视频",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-character-preview.html",
+    "title": "角色资料预览",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-task-detail.html",
+    "title": "任务详情",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-translations.html",
+    "title": "多语言审核",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-dialog-permissions.html",
+    "title": "角色权限",
+    "group": "后台抽屉"
+  },
+  {
+    "file": "admin-dialog-administrator.html",
+    "title": "编辑管理员",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-admin-roles.html",
+    "title": "分配角色",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-disable.html",
+    "title": "停用管理员？",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-withdrawal-review.html",
+    "title": "处理提现申请",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-payment.html",
+    "title": "登记人工打款",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-publish.html",
+    "title": "发布角色？",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-task-image.html",
+    "title": "文生图任务详情",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-task-image-edit.html",
+    "title": "图生图任务详情",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-task-video.html",
+    "title": "视频任务详情",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-task-voice.html",
+    "title": "声音合成任务详情",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "components-client.html",
+    "title": "客户端 UI 组件规范",
+    "group": "UI 组件规范"
+  },
+  {
+    "file": "components-admin.html",
+    "title": "管理后台 UI 组件规范",
+    "group": "UI 组件规范"
+  },
+  {
+    "file": "admin-dialog-model-test-image.html",
+    "title": "文生图测试",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-model-test-image-edit.html",
+    "title": "图生图测试",
+    "group": "后台弹窗"
+  },
+  {
+    "file": "admin-dialog-material-picker.html",
+    "title": "从素材库选择",
+    "group": "后台弹窗"
+  }
+]

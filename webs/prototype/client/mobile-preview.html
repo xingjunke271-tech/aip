@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AIP · 手机端原型预览</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body { background: #101014; color: #e7ddef; font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; }
+      .preview-header { display: flex; align-items: center; justify-content: space-between; padding: 25px 36px; border-bottom: 1px solid #2b2532; gap: 20px; }
+      .preview-header strong { font-size: 18px; letter-spacing: 2px; }
+      .preview-header span { font-size: 11px; color: #a491b3; margin-left: 16px; }
+      .preview-header a { color: #c6aae9; font-size: 12px; text-decoration: none; }
+      main { display: grid; place-items: center; padding: 35px 16px; }
+      .phone { width: 414px; padding: 11px; border: 1px solid #67536e; border-radius: 41px; background: #211c27; box-shadow: 0 22px 80px #0007; }
+      iframe { width: 390px; height: 844px; display: block; border: 0; border-radius: 30px; background: #111114; }
+      .caption { font-size: 11px; color: #907c9e; text-align: center; margin: 22px 0 0; line-height: 1.9; }
+      @media (max-width: 560px) { .preview-header, .caption { display: none; } main { display: block; padding: 0; } .phone { width: 100%; padding: 0; border: 0; border-radius: 0; } iframe { width: 100%; height: 100dvh; border-radius: 0; } }
+    </style>
+  </head>
+  <body>
+    <header class="preview-header"><div><strong>aip</strong><span>手机端 · 可点击原型</span></div><a href="/prototype.html" target="_blank" rel="noopener">打开电脑端 ↗</a></header>
+    <main><div class="phone"><iframe src="/prototype.html" title="AIP 手机端可点击原型"></iframe></div><p class="caption">390 × 844 手机视口 · 可直接点击体验<br />与电脑端使用相同页面，布局自动适配。</p></main>
+  </body>
+</html>

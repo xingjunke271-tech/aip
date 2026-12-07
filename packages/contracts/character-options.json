@@ -1,0 +1,36 @@
+{
+  "countryRegions": [
+    {
+      "value": "CN",
+      "label": "中国"
+    },
+    {
+      "value": "JP",
+      "label": "日本"
+    },
+    {
+      "value": "KR",
+      "label": "韩国"
+    },
+    {
+      "value": "southeast_asia",
+      "label": "东南亚"
+    },
+    {
+      "value": "europe",
+      "label": "欧洲"
+    },
+    {
+      "value": "north_america",
+      "label": "北美"
+    },
+    {
+      "value": "other",
+      "label": "其他地区"
+    },
+    {
+      "value": "fictional",
+      "label": "架空背景"
+    }
+  ]
+}

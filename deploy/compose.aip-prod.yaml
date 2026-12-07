@@ -1,0 +1,126 @@
+name: aip-prod
+
+x-backend: &backend
+  image: aip-backend:${AIP_IMAGE_TAG:-release}
+  pull_policy: never
+  init: true
+  stop_grace_period: 20s
+  environment:
+    HOST: 0.0.0.0
+    PORT: 3000
+    AIP_HTTP_TEST_HOST: ${AIP_HTTP_TEST_HOST:-}
+    TRUSTED_PROXY_CIDRS: "${AIP_TRUSTED_PROXY_CIDRS:-172.30.86.1/32}"
+    DATABASE_URL: postgresql://aip:${AIP_POSTGRES_PASSWORD:?set AIP_POSTGRES_PASSWORD}@postgres:5432/aip
+    REDIS_URL: redis://:${AIP_CACHE_PASSWORD:?set AIP_CACHE_PASSWORD}@redis:6379
+    QUEUE_REDIS_URL: redis://:${AIP_QUEUE_PASSWORD:?set AIP_QUEUE_PASSWORD}@queue-redis:6379
+    CLIENT_JWT_SECRET: ${CLIENT_JWT_SECRET:?set CLIENT_JWT_SECRET}
+    AI_SECRETS_KEY: ${AI_SECRETS_KEY:?set AI_SECRETS_KEY}
+    STORAGE_PROVIDER: oss
+    OSS_BUCKET: ${OSS_BUCKET:?set OSS_BUCKET}
+    OSS_REGION: ${OSS_REGION:?set OSS_REGION}
+    OSS_ENDPOINT: ${OSS_ENDPOINT:?set OSS_ENDPOINT}
+    OSS_ACCESS_KEY_ID: ${OSS_ACCESS_KEY_ID:?set OSS_ACCESS_KEY_ID}
+    OSS_ACCESS_KEY_SECRET: ${OSS_ACCESS_KEY_SECRET:?set OSS_ACCESS_KEY_SECRET}
+    RESOURCE_DOMAIN: ${RESOURCE_DOMAIN:?set RESOURCE_DOMAIN}
+    FRWI_API_BASE_URL: ${FRWI_API_BASE_URL:-https://p0-api.inaiai.com}
+    FRWI_NOTIFY_URL: ${FRWI_NOTIFY_URL:-}
+    PG_POOL_MAX: 5
+    WORKER_CONCURRENCY: 1
+
+services:
+  postgres:
+    image: ${AIP_POSTGRES_IMAGE:-postgres:16-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aip
+      POSTGRES_USER: aip
+      POSTGRES_PASSWORD: ${AIP_POSTGRES_PASSWORD:?}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, aip, -d, aip]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  redis:
+    image: ${AIP_REDIS_IMAGE:-redis:7.4-alpine}
+    command: [redis-server, --appendonly, 'yes', --requirepass, '${AIP_CACHE_PASSWORD:?}']
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: ${AIP_CACHE_PASSWORD:?}
+    volumes:
+      - cache:/data
+    healthcheck:
+      test: [CMD-SHELL, 'redis-cli ping | grep -qx PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  queue-redis:
+    image: ${AIP_REDIS_IMAGE:-redis:7.4-alpine}
+    command: [redis-server, --appendonly, 'yes', --maxmemory-policy, noeviction, --requirepass, '${AIP_QUEUE_PASSWORD:?}']
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: ${AIP_QUEUE_PASSWORD:?}
+    volumes:
+      - queue:/data
+    healthcheck:
+      test: [CMD-SHELL, 'redis-cli ping | grep -qx PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  migrate:
+    <<: *backend
+    profiles: [migration]
+    command: [node, dist/entrypoints/migrate.js]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *backend
+    command: [node, dist/entrypoints/api.js]
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: "${AIP_API_PORT:-13000}"
+        host_ip: 127.0.0.1
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      queue-redis:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/ready',{signal:AbortSignal.timeout(4000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  ai-worker:
+    <<: *backend
+    command: [node, --use-env-proxy, dist/entrypoints/ai-worker.js]
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3011/health',{signal:AbortSignal.timeout(4000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.86.0/24
+          ip_range: 172.30.86.128/25
+
+volumes:
+  postgres:
+  cache:
+  queue:
